@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Googleマップ集客（MEO）｜10分・無料診断</title>
+<meta name="description" content="お店のGoogleマップ（Googleビジネスプロフィール）を10分・無料で診断します。15項目で現状を数値化し、改善点と優先順位を正直にお伝えします。">
+
+<!-- ================= OGP（SNSのリンクプレビュー）================= -->
+<!-- ▼▼ 公開URLが決まったら、下の3つのURL（og:url / og:image / twitter:image）を    -->
+<!--    あなたの公開URLに書き換えてください。例: https://your-name.github.io/meo-lp/  -->
+<!--    ※ ogp.png は index.html と同じフォルダに置いてください                         -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="あなたのお店、Googleで「選ばれて」いますか？｜10分・無料診断">
+<meta property="og:description" content="お店のGoogleマップを10分・無料で診断。15項目で現状を数値化し、改善点と優先順位を正直にお伝えします。">
+<meta property="og:url" content="https://your-name.github.io/meo-lp/">
+<meta property="og:image" content="https://your-name.github.io/meo-lp/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Googleマップ集客（MEO）無料診断">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="あなたのお店、Googleで「選ばれて」いますか？｜10分・無料診断">
+<meta name="twitter:description" content="Googleマップを10分・無料で診断。改善点だけ、正直にお伝えします。">
+<meta name="twitter:image" content="https://your-name.github.io/meo-lp/ogp.png">
+<!-- ▲▲ URLの書き換えは3か所（og:url / og:image / twitter:image）▲▲ -->
+<!-- ============================================================ -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;600&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #1A1A18;
+    --ink-soft: #4A4A47;
+    --mute: #888780;
+    --line: #E0DED8;
+    --pale: #F4F3EF;
+    --paper: #FFFFFF;
+    --accent: #1A5FA8;
+    --accent-deep: #134B85;
+    --accent-pale: #EBF3FB;
+    --ok: #2E6410;
+    --mid: #C07820;
+    --need: #9B2C2C;
+    --star: #E8A33D;
+    --max-w: 600px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--ink);
+    background: var(--pale);
+    line-height: 1.8;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: var(--max-w); margin: 0 auto; background: var(--paper); }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(160deg, var(--accent-deep) 0%, var(--accent) 70%);
+    color: #fff;
+    padding: 3rem 1.5rem 2.5rem;
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: .18em;
+    color: rgba(255,255,255,.7);
+    font-weight: 500;
+    margin-bottom: 1.1rem;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.45;
+    letter-spacing: -.01em;
+    margin-bottom: 1rem;
+  }
+  .hero h1 .hl {
+    background: linear-gradient(transparent 62%, rgba(232,163,61,.55) 62%);
+    padding: 0 .1em;
+  }
+  .hero p.lead {
+    font-size: 14.5px;
+    color: rgba(255,255,255,.86);
+    line-height: 1.9;
+    margin-bottom: 1.75rem;
+  }
+
+  /* mock GBP card */
+  .gbp-card {
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 1rem 1.1rem 1.1rem;
+    box-shadow: 0 14px 32px rgba(0,0,0,.22);
+    margin-bottom: 1.75rem;
+  }
+  .gbp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .gbp-name { font-size: 16px; font-weight: 700; }
+  .gbp-cat { font-size: 11px; color: var(--mute); margin-top: 1px; }
+  .gbp-scan {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--need);
+    border: 1.5px solid var(--need);
+    border-radius: 20px;
+    padding: 2px 9px;
+    background: #FDF0F0;
+  }
+  .gbp-stars { display: flex; align-items: center; gap: 6px; margin: 7px 0 12px; font-size: 12.5px; }
+  .stars { color: var(--star); letter-spacing: 1px; }
+  .gbp-rev { color: var(--mute); }
+  .gbp-rows { border-top: 1px solid var(--line); }
+  .gbp-row {
+    display: flex; align-items: center; gap: 9px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--pale);
+    font-size: 12.5px;
+  }
+  .gbp-row:last-child { border-bottom: none; }
+  .gbp-row .label { color: var(--ink-soft); flex: 1; }
+  .gbp-row .val { font-weight: 700; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot.ok { background: var(--ok); }
+  .dot.mid { background: var(--mid); }
+  .dot.need { background: var(--need); }
+
+  /* CTA */
+  .cta-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #fff;
+    color: var(--accent-deep);
+    font-weight: 700;
+    font-size: 15.5px;
+    padding: 15px 18px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.18);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.24); }
+  .cta-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .cta-sub { font-size: 11.5px; color: rgba(255,255,255,.72); text-align: center; margin-top: .8rem; line-height: 1.7; }
+
+  /* ===== sections ===== */
+  section.block { padding: 2.5rem 1.5rem; border-bottom: 1px solid var(--line); }
+  .kicker {
+    font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    color: var(--accent); margin-bottom: .6rem;
+  }
+  h2.sec {
+    font-size: 21px; font-weight: 900; line-height: 1.5;
+    letter-spacing: -.01em; margin-bottom: 1.3rem;
+  }
+  p.body { font-size: 14px; color: var(--ink-soft); line-height: 1.95; }
+  p.body + p.body { margin-top: .9rem; }
+
+  /* signs */
+  .signs { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.3rem; }
+  .sign {
+    display: flex; align-items: flex-start; gap: 11px;
+    background: var(--pale); border-radius: 9px; padding: 12px 14px;
+    font-size: 13.5px; font-weight: 500;
+  }
+  .sign .tick {
+    flex-shrink: 0; width: 20px; height: 20px; border-radius: 5px;
+    background: #FDF0F0; color: var(--need);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; margin-top: 1px;
+  }
+
+  /* diagnostic */
+  .diag { background: var(--accent-pale); border: 1px solid #CFE2F5; border-radius: 12px; padding: 1.25rem 1.25rem 1.4rem; }
+  .diag-cats { display: grid; gap: 8px; margin-bottom: 1.1rem; }
+  .diag-cat {
+    background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px 13px; display: flex; align-items: center; gap: 10px;
+  }
+  .diag-cat .n {
+    flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .diag-cat .t { font-size: 13px; font-weight: 700; flex: 1; }
+  .diag-cat .pt { font-size: 10.5px; color: var(--mute); }
+  .verdicts { display: flex; gap: 8px; }
+  .vd {
+    flex: 1; text-align: center; border-radius: 8px; padding: 9px 4px;
+    font-size: 11px; font-weight: 700;
+  }
+  .vd b { display: block; font-size: 19px; font-weight: 900; margin-bottom: 1px; }
+  .vd.a { background: #EBF4E3; color: var(--ok); }
+  .vd.b { background: #FBF0DE; color: var(--mid); }
+  .vd.c { background: #FDF0F0; color: var(--need); }
+
+  /* steps */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step { display: flex; gap: 14px; padding: 2px 0 1.4rem; position: relative; }
+  .step:last-child { padding-bottom: 0; }
+  .step .num {
+    flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+    border: 2px solid var(--accent); color: var(--accent);
+    font-size: 13px; font-weight: 900; font-family: 'Noto Serif JP', serif;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; z-index: 1;
+  }
+  .step:not(:last-child) .num::after {
+    content: ""; position: absolute; left: 16px; top: 36px; bottom: 6px;
+    width: 2px; background: var(--line); z-index: 0;
+  }
+  .step .st-t { font-size: 14.5px; font-weight: 700; margin-bottom: 2px; }
+  .step .st-d { font-size: 12.5px; color: var(--mute); line-height: 1.75; }
+  .free-note {
+    margin-top: 1.2rem; font-size: 12.5px; color: var(--ink-soft);
+    background: var(--pale); border-radius: 8px; padding: 11px 14px;
+  }
+
+  /* honest / serif */
+  .honest { background: var(--ink); color: #fff; }
+  .honest .kicker { color: rgba(255,255,255,.6); }
+  .honest p.note {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px; font-weight: 500; line-height: 2.1;
+    color: rgba(255,255,255,.94);
+  }
+  .honest p.note .em { color: var(--star); }
+
+  /* chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 12.5px; font-weight: 500;
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 20px; padding: 6px 14px; color: var(--ink-soft);
+  }
+
+  /* final cta */
+  .final { background: linear-gradient(160deg, var(--accent) 0%, var(--accent-deep) 100%); color: #fff; text-align: center; }
+  .final h2.sec { color: #fff; }
+  .final p.body { color: rgba(255,255,255,.85); margin-bottom: 1.6rem; }
+  .final .cta-btn { max-width: 360px; margin: 0 auto; }
+
+  /* footer */
+  footer { padding: 1.6rem 1.5rem 2.2rem; font-size: 11px; color: var(--mute); line-height: 1.85; }
+  footer .brand { font-weight: 700; color: var(--ink-soft); font-size: 13px; margin-bottom: .5rem; }
+  footer a { color: var(--accent); }
+
+  @media (min-width: 520px) {
+    .hero h1 { font-size: 31px; }
+    .diag-cats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow reveal">GOOGLEマップ集客（MEO）｜無料診断</div>
+    <h1 class="reveal">あなたのお店、Googleで<br><span class="hl">「選ばれて」</span>いますか？</h1>
+    <p class="lead reveal">お客さまが地図アプリでお店を探したとき、写真・口コミ・最新情報は、ちゃんと届いていますか。<br>10分だけ、無料で拝見します。気になる改善点だけ、正直にお伝えします。</p>
+
+    <div class="gbp-card reveal" aria-label="Googleマップ表示の診断イメージ">
+      <div class="gbp-head">
+        <div>
+          <div class="gbp-name">○○○○（あなたのお店）</div>
+          <div class="gbp-cat">カテゴリ・営業時間 ・地図上の表示</div>
+        </div>
+        <div class="gbp-scan">診断中</div>
+      </div>
+      <div class="gbp-stars">
+        <span class="stars">★★★☆☆</span>
+        <span class="gbp-rev">3.6 ・口コミ12件</span>
+      </div>
+      <div class="gbp-rows">
+        <div class="gbp-row"><span class="dot need"></span><span class="label">掲載写真</span><span class="val">2枚</span></div>
+        <div class="gbp-row"><span class="dot mid"></span><span class="label">最終更新</span><span class="val">3か月前</span></div>
+        <div class="gbp-row"><span class="dot need"></span><span class="label">口コミへの返信</span><span class="val">0件</span></div>
+        <div class="gbp-row"><span class="dot ok"></span><span class="label">基本情報（住所・電話）</span><span class="val">登録済み</span></div>
+      </div>
+    </div>
+
+    <a class="cta-btn reveal" href="#" data-cta>DMで「診断希望」と送る</a>
+    <p class="cta-sub reveal">売り込みはしません。改善点をお伝えするところまでが無料です。</p>
+  </header>
+
+  <!-- 共感 -->
+  <section class="block reveal">
+    <div class="kicker">こんな状態、ありませんか</div>
+    <h2 class="sec">ひとつでも当てはまるなら、<br>たぶん“あと少し”で変わります。</h2>
+    <div class="signs">
+      <div class="sign"><span class="tick">!</span><span>写真が数枚で止まったまま、ずっと更新していない</span></div>
+      <div class="sign"><span class="tick">!</span><span>口コミに返信したことがない／もらったきり放置している</span></div>
+      <div class="sign"><span class="tick">!</span><span>最新の投稿が半年以上前、もしくは一度もない</span></div>
+      <div class="sign"><span class="tick">!</span><span>同じエリアのライバル店のほうが、地図で上に出てくる</span></div>
+    </div>
+    <p class="body">Googleマップは、お金をかけなくても整えられる余地がたくさん残っています。<br>「何から手をつければいいか分からない」を、まず見える形にします。</p>
+  </section>
+
+  <!-- 何をするか -->
+  <section class="block reveal">
+    <div class="kicker">無料診断でやること</div>
+    <h2 class="sec">15項目で、現状を数値化します。</h2>
+    <p class="body" style="margin-bottom:1.3rem;">基本情報・写真や投稿・口コミの3つの面から現状をチェックし、緑（問題なし）・黄（要改善）・赤（対応が必要）で採点。最後に A・B・C で総合判定します。</p>
+    <div class="diag">
+      <div class="diag-cats">
+        <div class="diag-cat"><span class="n">1</span><span class="t">基本情報の設定</span><span class="pt">／10点</span></div>
+        <div class="diag-cat"><span class="n">2</span><span class="t">写真・動画・投稿</span><span class="pt">／10点</span></div>
+        <div class="diag-cat"><span class="n">3</span><span class="t">口コミの状況</span><span class="pt">／10点</span></div>
+      </div>
+      <div class="verdicts">
+        <div class="vd a"><b>A</b>良好</div>
+        <div class="vd b"><b>B</b>改善余地あり</div>
+        <div class="vd c"><b>C</b>早めに対応</div>
+      </div>
+    </div>
+    <p class="body" style="margin-top:1.2rem;">“何が足りないか”が一目で分かる状態にして、<strong>取り組む順番</strong>までお渡しします。</p>
+  </section>
+
+  <!-- 進め方 -->
+  <section class="block reveal">
+    <div class="kicker">進め方</div>
+    <h2 class="sec">DMひとつから、3ステップ。</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div><div class="st-t">DMで「診断希望」と送る</div><div class="st-d">お店の名前（またはGoogleマップのリンク）だけ添えてください。</div></div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div><div class="st-t">10分、現状を一緒に確認</div><div class="st-d">その場で画面を見ながら、気になる点を洗い出します。対面でもオンラインでも。</div></div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div><div class="st-t">改善点と優先順位をお伝え</div><div class="st-d">どこから直すと効きやすいか、具体的にお渡しします。</div></div>
+      </div>
+    </div>
+    <p class="free-note">ここまでが無料です。そのあと運用までお手伝いするかどうかは、ご自身で決めてください。お返事を急かすことはありません。</p>
+  </section>
+
+  <!-- なぜ無料か -->
+  <section class="block honest reveal">
+    <div class="kicker">はじめた、きっかけ</div>
+    <p class="note">きっかけは、旅先でのお店探しでした。<br>営業時間が分からない。写真が古い。定休日も載っていない。——本当はいいお店なのに、見つけてもらえないだけで素通りされていく。それが、もったいなくて。<br>検索順位を上げることそのものより、お店の魅力がちゃんと届く状態をつくりたい。その想いで、いまは個店の方のお手伝いをしています。<br><span class="em">だから、まずは無料で。</span>合わなければ、それで大丈夫です。</p>
+  </section>
+
+  <!-- 業種 -->
+  <section class="block reveal">
+    <div class="kicker">お手伝いしている業種（一例）</div>
+    <h2 class="sec">地域で勝負する、<br>小さなお店が得意です。</h2>
+    <div class="chips">
+      <span class="chip">美容・サロン</span>
+      <span class="chip">地域の個店</span>
+    </div>
+    <p class="body" style="margin-top:1.2rem;">業種が一覧にない場合でも、地域のお客さまに来てほしいお店なら、たいてい改善の余地があります。気軽にどうぞ。</p>
+  </section>
+
+  <!-- final CTA -->
+  <section class="block final reveal">
+    <h2 class="sec">まずは10分、見せてください。</h2>
+    <p class="body">改善点をお伝えするところまで、無料です。</p>
+    <a class="cta-btn" href="#" data-cta>DMで「診断希望」と送る</a>
+    <p class="cta-sub" style="color:rgba(255,255,255,.72);">ThreadsのDM、またはお問い合わせから。</p>
+  </section>
+
+  <!-- footer -->
+  <footer>
+    <div class="brand">屋号・お名前（任意）</div>
+    ご相談は Threads のDMから：<a href="#" data-cta>＠アカウント名</a>（「診断希望」とひとことどうぞ）<br>
+    <span style="opacity:.7;">※メール等でも受けるならここに：連絡先（任意・不要なら削除）</span><br><br>
+    Googleマップ集客（MEO）の現状診断・改善のお手伝いをしています。検索順位を保証するものではなく、Googleのガイドラインに沿った範囲で改善をご提案します。<br>
+    ※ Google、Googleマップ、Googleビジネスプロフィールは Google LLC の商標です。
+  </footer>
+
+</div>
+
+<script>
+  /* ====================================================== */
+  /*  ▼ ここの1行だけ書き換えてください ▼                    */
+  /*  あなたのThreadsプロフィールのURLを入れます              */
+  /*  例: https://www.threads.com/@your_account             */
+  var THREADS_URL = "https://www.threads.com/@your_account";
+  /*  ▲ ここの1行だけ書き換えてください ▲                    */
+  /* ====================================================== */
+
+  document.querySelectorAll('[data-cta]').forEach(function (a) {
+    a.setAttribute('href', THREADS_URL);
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener');
+  });
+
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (e) { e.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+</body>
+</html>
